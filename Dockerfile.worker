@@ -1,0 +1,17 @@
+# kita-batch worker image: one Dockerfile shape for every worker;
+# only FUNCTION_DIR changes.
+# Production used: docker build --build-arg FUNCTION_DIR=<worker> -f Dockerfile.worker .
+ARG FUNCTION_DIR=feed_poller
+
+FROM public.ecr.aws/lambda/python:3.12
+
+# The worker directory becomes the Lambda task root...
+COPY worker/ ${LAMBDA_TASK_ROOT}/
+# ...plus the shared library every worker imports.
+COPY common/ ${LAMBDA_TASK_ROOT}/common/
+
+RUN if [ -f "${LAMBDA_TASK_ROOT}/requirements.txt" ]; then \
+      pip install --no-cache-dir -r ${LAMBDA_TASK_ROOT}/requirements.txt; \
+    fi
+
+CMD [ "lambda_function.lambda_handler" ]

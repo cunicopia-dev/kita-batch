@@ -1,0 +1,10 @@
+# Box-cron flavor: one log file per job, job-name-as-command functions.
+# Sourced by each crontab line:  * * * * * . $HOME/cron_functions.sh; myjob >> $HOME/logs/myjob.log 2>&1
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+
+# Every 15 min: poll the example feed (the feed_poller worker as a plain script)
+*/15 * * * * . $HOME/cron_functions.sh; feed-poller >> $HOME/logs/feed-poller.log 2>&1
+
+# Daily 06:00: same job, dry run, to a separate log (smoke test)
+0 6 * * * . $HOME/cron_functions.sh; feed-poller-dryrun >> $HOME/logs/feed-poller-dryrun.log 2>&1
