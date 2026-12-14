@@ -124,3 +124,10 @@ your secret manager; the framework reads config from the environment.
 - The example uses sqlite for validators + dedup. In production, point at Postgres: same tables, `ON CONFLICT` upserts, one connection pool per process.
 - Credential selection by role (readonly / readwrite / admin) via a `DB_USER_TYPE`-style env var keeps least privilege without code changes.
 - For SQS-triggered workers, set `RAISE_ON_FAILURE=true` so failures retry into the DLQ instead of being swallowed.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+If you build on kita-batch, keep the NOTICE with your copy.
+
+kita-batch is part of [kita](https://github.com/cunicopia-dev/kita), a kit of small parts for building micro-SaaS.
